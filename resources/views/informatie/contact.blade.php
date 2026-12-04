@@ -25,12 +25,12 @@
     @endif
 
     <a href="{{ route('informatie.inschrijven') }}">
-        Contact
+        Inschrijven</a>
 
         <h2>Contact gegevens</h2>
 
-        <h3>Kevin Schuit</h3>
         <h3>Email: k.schuit@curio.nl</h3>
-        <h3>Telefoon nummer: 112</h3>
+        <h3>Telefoon: 0612345678</h3>
+        <h3>Locatie: Hierzo, 0000AA</h3>
     </a>
 </body>
