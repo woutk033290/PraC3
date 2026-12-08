@@ -15,6 +15,11 @@ class Team extends Model
         'age_category',
         'referee_name',
         'approved',
+        'tournament_id',
+    ];
+
+    protected $casts = [
+        'approved' => 'boolean',
     ];
 
     public function school(): BelongsTo
