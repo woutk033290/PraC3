@@ -21,5 +21,12 @@ class DatabaseSeeder extends Seeder
             'name' => 'Test User',
             'email' => 'test@example.com',
         ]);
+
+          User::create([
+            'name' => 'Beheerder',
+            'email' => 'admin@schoolvoetbal.nl',
+            'password' => bcrypt('Welkom123!'),
+            'role' => 'admin',
+        ]);
     }
 }

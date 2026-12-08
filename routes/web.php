@@ -5,7 +5,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InschrijvingController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\File;
-
+use App\Http\Controllers\TournamentController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -42,9 +42,27 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
+
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class)
         ->only(['index', 'create', 'store']);
+
+    // Toernooi configuratie
+    Route::get('/beheer/toernooi-config', [TournamentController::class, 'index'])
+        ->name('beheer.toernooi-config');
+
+    Route::post('/beheer/toernooi-config', [TournamentController::class, 'store'])
+        ->name('beheer.toernooi-config.store');
+
+    Route::patch('/beheer/toernooi-config/{tournament}/toggle', [TournamentController::class, 'toggle'])
+        ->name('beheer.toernooi-config.toggle');
+
+    Route::delete('/beheer/toernooi-config/{tournament}', [TournamentController::class, 'destroy'])
+        ->name('beheer.toernooi-config.destroy');
+
+        Route::patch('/beheer/toernooi-config/{tournament}/deadline', [TournamentController::class, 'updateDeadline'])
+    ->name('beheer.toernooi-config.deadline');
 });
+
 
 require __DIR__.'/auth.php';
