@@ -1,22 +1,24 @@
 <?php
 
 use App\Http\Controllers\UserController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InschrijvingController;
 use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\File;
 use App\Http\Controllers\TournamentController;
+use App\Http\Controllers\BeheerInschrijvingController;
+use Illuminate\Support\Facades\Route;
+use Illuminate\Support\Facades\File;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/informatie/regels', 'informatie.regels')->name('informatie.regels');
+Route::view('/informatie/regels', 'informatie.regels')
+    ->name('informatie.regels');
 
 Route::get('/fotogalerij', function () {
     $photos = collect(File::files(public_path('media')))
-        ->filter(fn (SplFileInfo $file): bool => strtolower($file->getExtension()) === 'png')
-        ->map(fn (SplFileInfo $file): string => asset('media/'.rawurlencode($file->getFilename())))
+        ->filter(fn(SplFileInfo $file): bool => strtolower($file->getExtension()) === 'png')
+        ->map(fn(SplFileInfo $file): string => asset('media/' . rawurlencode($file->getFilename())))
         ->values();
 
     return view('media', ['photos' => $photos]);
@@ -26,22 +28,27 @@ Route::get('/informatie/contact', function () {
     return view('informatie.contact');
 })->name('informatie.contact');
 
-Route::get('/informatie/contact/inschrijven', function () {
-    return view('informatie.inschrijven');
-})->name('informatie.inschrijven');
+// Inschrijfformulier
+Route::get('/informatie/contact/inschrijven', [InschrijvingController::class, 'formulier'])
+    ->name('informatie.inschrijven');
 
 Route::post('/informatie/contact/inschrijven', [InschrijvingController::class, 'opslaan'])
     ->name('informatie.inschrijven.opslaan');
+
 Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
-    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
-    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
-});
+    Route::get('/profile', [ProfileController::class, 'edit'])
+        ->name('profile.edit');
 
+    Route::patch('/profile', [ProfileController::class, 'update'])
+        ->name('profile.update');
+
+    Route::delete('/profile', [ProfileController::class, 'destroy'])
+        ->name('profile.destroy');
+});
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class)
@@ -60,9 +67,18 @@ Route::middleware(['auth', 'admin'])->group(function () {
     Route::delete('/beheer/toernooi-config/{tournament}', [TournamentController::class, 'destroy'])
         ->name('beheer.toernooi-config.destroy');
 
-        Route::patch('/beheer/toernooi-config/{tournament}/deadline', [TournamentController::class, 'updateDeadline'])
-    ->name('beheer.toernooi-config.deadline');
+    Route::patch('/beheer/toernooi-config/{tournament}/deadline', [TournamentController::class, 'updateDeadline'])
+        ->name('beheer.toernooi-config.deadline');
+
+    // Inschrijvingen beheren
+    Route::get('/beheer/inschrijvingen', [BeheerInschrijvingController::class, 'index'])
+        ->name('beheer.inschrijvingen');
+
+    Route::post('/beheer/inschrijvingen/{team}/accepteren', [BeheerInschrijvingController::class, 'accepteren'])
+        ->name('beheer.inschrijvingen.accepteren');
+
+    Route::delete('/beheer/inschrijvingen/{team}', [BeheerInschrijvingController::class, 'verwijderen'])
+        ->name('beheer.inschrijvingen.verwijderen');
 });
 
-
-require __DIR__.'/auth.php';
+require __DIR__ . '/auth.php';
