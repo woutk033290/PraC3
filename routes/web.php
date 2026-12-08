@@ -8,7 +8,7 @@ Route::get('/', function () {
     return view('welcome');
 });
 
-Route::view('/spelregels', 'spelregels')->name('spelregels');
+Route::view('/informatie/regels', 'informatie.regels')->name('informatie.regels');
 
 Route::get('/informatie/contact', function () {
     return view('informatie.contact');
