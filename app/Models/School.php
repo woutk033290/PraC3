@@ -18,4 +18,4 @@ class School extends Model
         return $this->hasMany(Team::class);
     }
 }
-}
+
