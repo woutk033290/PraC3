@@ -40,7 +40,7 @@
 	<header class="site-header">
 		<nav class="site-nav" aria-label="Hoofdnavigatie">
 			<a href="{{ url('/') }}">Home</a>
-			<a href="{{ route('spelregels') }}">Spelregels</a>
+			<a href="{{ route('informatie.regels') }}">regels</a>
 			<a href="{{ route('media') }}" aria-current="page">Media</a>
 		</nav>
 	</header>
