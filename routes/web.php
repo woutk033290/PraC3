@@ -1,14 +1,24 @@
 <?php
 
-use App\Http\Controllers\ProfileController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\InschrijvingController;
+use App\Http\Controllers\ProfileController;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
 
 Route::view('/spelregels', 'spelregels')->name('spelregels');
+
+Route::get('/fotogalerij', function () {
+    $photos = collect(File::files(public_path('media')))
+        ->filter(fn (SplFileInfo $file): bool => strtolower($file->getExtension()) === 'png')
+        ->map(fn (SplFileInfo $file): string => asset('media/'.rawurlencode($file->getFilename())))
+        ->values();
+
+    return view('media', ['photos' => $photos]);
+})->name('media');
 
 Route::get('/informatie/contact', function () {
     return view('informatie.contact');
