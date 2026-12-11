@@ -7,6 +7,7 @@ use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\BeheerInschrijvingController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
+use App\Http\Controllers\MediaController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -15,14 +16,24 @@ Route::get('/', function () {
 Route::view('/informatie/regels', 'informatie.regels')
     ->name('informatie.regels');
 
+
 Route::get('/fotogalerij', function () {
-    $photos = collect(File::files(public_path('media')))
-        ->filter(fn(SplFileInfo $file): bool => strtolower($file->getExtension()) === 'png')
-        ->map(fn(SplFileInfo $file): string => asset('media/' . rawurlencode($file->getFilename())))
+
+    $map = public_path('media');
+
+    $photos = collect(File::files($map))
+        ->filter(fn(SplFileInfo $file): bool => in_array(
+            strtolower($file->getExtension()),
+            ['png', 'jpg', 'jpeg', 'gif', 'webp']
+        ))
+        ->map(fn(SplFileInfo $file): string => asset(
+            'media/' . rawurlencode($file->getFilename())
+        ))
         ->values();
 
     return view('media', ['photos' => $photos]);
 })->name('media');
+
 
 Route::get('/informatie/contact', function () {
     return view('informatie.contact');
@@ -79,6 +90,19 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::delete('/beheer/inschrijvingen/{team}', [BeheerInschrijvingController::class, 'verwijderen'])
         ->name('beheer.inschrijvingen.verwijderen');
+
+    // Media beheren
+    Route::get('/beheer/media', [MediaController::class, 'index'])
+        ->name('beheer.media');
+
+    Route::post('/beheer/media', [MediaController::class, 'store'])
+        ->name('beheer.media.store');
+
+    Route::delete('/beheer/media/{filename}', [MediaController::class, 'destroy'])
+        ->name('beheer.media.destroy');
 });
+
+
+
 
 require __DIR__ . '/auth.php';
