@@ -7,6 +7,7 @@ use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\BeheerInschrijvingController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
+use App\Http\Controllers\ContactController;
 
 Route::get('/', function () {
     return view('welcome');
@@ -27,6 +28,7 @@ Route::get('/fotogalerij', function () {
 Route::get('/informatie/contact', function () {
     return view('informatie.contact');
 })->name('informatie.contact');
+
 
 // Inschrijfformulier
 Route::get('/informatie/contact/inschrijven', [InschrijvingController::class, 'formulier'])
@@ -49,6 +51,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 });
+
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class)
@@ -79,6 +82,16 @@ Route::middleware(['auth', 'admin'])->group(function () {
 
     Route::delete('/beheer/inschrijvingen/{team}', [BeheerInschrijvingController::class, 'verwijderen'])
         ->name('beheer.inschrijvingen.verwijderen');
+});
+
+Route::post('/contact', [ContactController::class, 'store'])
+    ->name('contact.store');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/contactberichten', [ContactController::class, 'index'])
+        ->name('contact.index');
+
+    Route::delete('/contactberichten/{id}', [ContactController::class, 'destroy'])
+        ->name('contact.destroy');
 });
 
 require __DIR__ . '/auth.php';
