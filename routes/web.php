@@ -53,12 +53,12 @@ Route::get('/dashboard', function () {
 })->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::get('/wedstrijden/schema', function () {
-    return view('schema');
-})->middleware(['auth', 'verified'])->name('schema');
+    return view('wedstrijden.schema');
+})->name('schema');
 
 Route::get('/wedstrijden/uitslagen', function () {
-    return view('uitslagen');
-})->middleware(['auth', 'verified'])->name('uitslagen');
+    return view('wedstrijden.uitslagen');
+})->name('uitslagen');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])

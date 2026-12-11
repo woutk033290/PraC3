@@ -4,14 +4,13 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Spelregels - PraC3</title>
-    <style>
-        body { max-width: 700px; margin: 40px auto; padding: 0 16px; font: 16px Arial, sans-serif; line-height: 1.5; }
-        table { width: 100%; border-collapse: collapse; }
-        th, td { padding: 10px; border: 1px solid #ccc; text-align: left; }
-    </style>
+
+    
 </head>
 <body>
-    <p><a href="{{ url('/') }}">Terug naar de startpagina</a></p>
+     @include('components.header')
+
+    
     <h1>Spelregels</h1>
     <p>Voorbeeldregels. Pas de categorieën en aantallen aan voor jullie toernooi.</p>
 

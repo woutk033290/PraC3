@@ -10,35 +10,11 @@
 </head>
 
 
-<header class="header">
-    <nav class="navbar">
 
-        <a href="{{ url('/') }}">Home</a>
-
-        
-
-        <a href="{{ route('media') }}">Media</a>
-
-        <div class="dropdown">
-            <button type="button" class="dropbtn"
-                aria-expanded="true">
-                Informatie ▾
-            </button>
-
-            <div class="dropdown-content">
-                <a href="{{ route('informatie.regels') }}">Regels</a>
-                <a href="{{ route('informatie.contact') }}">Contact</a>
-            </div>
-        </div>
-
-        <a class="login" href="{{ route('login') }}">Login</a>
-
-    </nav>
-</header>
 
 
 <body>
-
+     @include('components.header')
     <h1>Contact</h1>
 
     @if (session('success'))
