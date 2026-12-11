@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,12 +27,42 @@
     @endif
 
     <a href="{{ route('informatie.inschrijven') }}">
-        Inschrijven</a>
-
-        <h2>Contact gegevens</h2>
-
-        <h3>Email: k.schuit@curio.nl</h3>
-        <h3>Telefoon: 0612345678</h3>
-        <h3>Locatie: Hierzo, 0000AA</h3>
+        Inschrijven
     </a>
+
+    <h2>Contact gegevens</h2>
+
+    <h3>Email: k.schuit@curio.nl</h3>
+    <h3>Telefoon: 0612345678</h3>
+    <h3>Locatie: Hierzo, 0000AA</h3>
+
+    <h2>Stel je vraag</h2>
+
+    <form method="POST" action="{{ route('contact.store') }}">
+        @csrf
+
+        <label for="name">Naam:</label>
+        <input type="text" name="name" id="name" required>
+
+        <br><br>
+
+        <label for="email">E-mailadres:</label>
+        <input type="email" name="email" id="email" required>
+
+        <br><br>
+
+        <label for="phone">Telefoonnummer:</label>
+        <input type="text" name="phone" id="phone" required>
+
+        <br><br>
+
+        <label for="question">Vraag:</label>
+        <textarea name="question" id="question" required></textarea>
+
+        <br><br>
+
+        <button type="submit">Verstuur vraag</button>
+    </form>
+
 </body>
+</html>
