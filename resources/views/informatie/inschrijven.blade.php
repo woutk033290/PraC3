@@ -8,7 +8,7 @@
 </head>
 
 <body>
-
+    @include('components.header')
     <h1>School inschrijven</h1>
 
     @if (session('success'))
