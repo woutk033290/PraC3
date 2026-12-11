@@ -8,9 +8,6 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Team extends Model
 {
-
-class Team extends Model
-{
     protected $fillable = [
         'school_id',
         'name',
@@ -18,6 +15,11 @@ class Team extends Model
         'age_category',
         'referee_name',
         'approved',
+        'tournament_id',
+    ];
+
+    protected $casts = [
+        'approved' => 'boolean',
     ];
 
     public function school(): BelongsTo
@@ -39,5 +41,4 @@ class Team extends Model
     {
         return $this->hasMany(GameMatch::class, 'team2_id');
     }
-}
 }
