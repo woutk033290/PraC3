@@ -39,6 +39,14 @@ Route::get('/dashboard', function () {
     return view('dashboard');
 })->middleware(['auth', 'verified'])->name('dashboard');
 
+Route::get('/wedstrijden/schema', function () {
+    return view('schema');
+})->middleware(['auth', 'verified'])->name('schema');
+
+Route::get('/wedstrijden/uitslagen', function () {
+    return view('uitslagen');
+})->middleware(['auth', 'verified'])->name('uitslagen');
+
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])
         ->name('profile.edit');

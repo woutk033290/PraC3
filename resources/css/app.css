@@ -1,3 +1,103 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+
+
+/* Navigatiebalk */
+.header {
+    background-color: #222;
+    padding: 0 30px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    min-height: 65px;
+}
+
+/* Linker- en rechterkant */
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.nav-right {
+    margin-left: auto;
+}
+
+/* Alle navigatielinks */
+.navbar a {
+    color: white;
+    text-decoration: none;
+    padding: 12px 0;
+    display: block;
+}
+
+.navbar a:hover {
+    color: #ffcc00;
+}
+
+/* Dropdown */
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 160px;
+    background-color: #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    z-index: 1000;
+}
+
+/* Links in het dropdownmenu */
+.dropdown-content a {
+    padding: 12px 16px;
+    white-space: nowrap;
+}
+
+/* Toon dropdown bij hover */
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+/* Mobiele weergave */
+@media (max-width: 600px) {
+    .header {
+        padding: 0 15px;
+    }
+
+    .nav-left {
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 10px 0;
+        gap: 10px;
+    }
+}
+.dropdown-content {
+    display: none !important;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 180px;
+    background: white;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    z-index: 100;
+}
+/* Alleen zichtbaar bij hover */
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block !important;
+}
+ 
