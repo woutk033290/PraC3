@@ -7,6 +7,7 @@ use App\Http\Controllers\TournamentController;
 use App\Http\Controllers\BeheerInschrijvingController;
 use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Facades\File;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\MediaController;
 
 Route::get('/', function () {
@@ -39,6 +40,7 @@ Route::get('/informatie/contact', function () {
     return view('informatie.contact');
 })->name('informatie.contact');
 
+
 // Inschrijfformulier
 Route::get('/informatie/contact/inschrijven', [InschrijvingController::class, 'formulier'])
     ->name('informatie.inschrijven');
@@ -60,6 +62,7 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])
         ->name('profile.destroy');
 });
+
 
 Route::middleware(['auth', 'admin'])->group(function () {
     Route::resource('users', UserController::class)
@@ -102,6 +105,15 @@ Route::middleware(['auth', 'admin'])->group(function () {
         ->name('beheer.media.destroy');
 });
 
+Route::post('/contact', [ContactController::class, 'store'])
+    ->name('contact.store');
+Route::middleware(['auth'])->group(function () {
+    Route::get('/contactberichten', [ContactController::class, 'index'])
+        ->name('contact.index');
+
+    Route::delete('/contactberichten/{id}', [ContactController::class, 'destroy'])
+        ->name('contact.destroy');
+});
 
 
 
