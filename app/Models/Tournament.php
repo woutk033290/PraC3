@@ -7,13 +7,24 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Tournament extends Model
 {
-    public function teams(): HasMany
+    protected $fillable = [
+        'name',
+        'registration_deadline',
+        'is_open',
+    ];
+
+    protected $casts = [
+        'registration_deadline' => 'date',
+        'is_open' => 'boolean',
+    ];
+
+    public function dates(): HasMany
     {
-        return $this->hasMany(Team::class);
+        return $this->hasMany(TournamentDate::class);
     }
 
-    public function pools(): HasMany
+    public function groups(): HasMany
     {
-        return $this->hasMany(Pool::class);
+        return $this->hasMany(TournamentGroup::class);
     }
 }
